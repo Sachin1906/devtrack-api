@@ -1,0 +1,18 @@
+{
+  "info": {
+    "name": "DevTrack API",
+    "description": "Local requests for the DevTrack engineering issue API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8000"}],
+  "item": [
+    {"name": "Create reporter", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\",\n  \"team\": \"backend\"\n}"}, "url": "{{baseUrl}}/api/reporters/"}},
+    {"name": "List reporters", "request": {"method": "GET", "url": "{{baseUrl}}/api/reporters/"}},
+    {"name": "Create critical issue", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"title\": \"Login button fails on mobile\",\n  \"description\": \"Users cannot tap the login button on iOS\",\n  \"status\": \"open\",\n  \"priority\": \"critical\",\n  \"reporter_id\": 1\n}"}, "url": "{{baseUrl}}/api/issues/"}},
+    {"name": "List issues", "request": {"method": "GET", "url": "{{baseUrl}}/api/issues/"}},
+    {"name": "Filter open issues", "request": {"method": "GET", "url": "{{baseUrl}}/api/issues/?status=open"}},
+    {"name": "Invalid issue (400)", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"title\": \"\"\n}"}, "url": "{{baseUrl}}/api/issues/"}},
+    {"name": "Missing issue (404)", "request": {"method": "GET", "url": "{{baseUrl}}/api/issues/?id=999999"}}
+  ]
+}
+
